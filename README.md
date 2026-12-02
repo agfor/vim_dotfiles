@@ -1,18 +1,44 @@
 ## Overview
 
-Clone this project directy into `~/.vim`:
+These dotfiles are for [Neovim](https://neovim.io/). Plugins are
+managed with [lazy.nvim](https://github.com/folke/lazy.nvim).
+
+Clone this project and run `activate.sh`:
 
 ```bash
-# Clean up old unnecessary files or symlinks
-rm -f ~/.vimrc ~/.gvimrc ~/.vimrc.bundles; rm -rf ~/.vim
-
-# Clone directly into ~/.vim
-git clone git@github.com:braintreeps/vim_dotfiles ~/.vim
+git clone git@github.com:braintreeps/vim_dotfiles ~/vim_dotfiles
+~/vim_dotfiles/activate.sh
 ```
 
-After cloning this project, run `~/.vim/activate.sh`.
+`activate.sh`:
 
-Uses `vim-plug` to manage bundles.
+- symlinks `~/.vim`, `~/.vimrc` and `~/.config/nvim` into this repo. Anything
+  already at those paths that is not a symlink is moved to `<path>.bak`.
+- installs lazy.nvim and all plugins at the versions pinned in
+  `config/nvim/lazy-lock.json`.
+
+It is safe to re-run.
+
+### How the config is laid out
+
+- `config/nvim/init.lua` is the Neovim entry point. It sources the shared
+  vimscript config (`vimrc`), then sets up lazy.nvim.
+- `config/nvim/lua/plugins/*.lua` hold the plugin specs.
+- `config/nvim/lazy-lock.json` pins plugin versions. Commit it after updating
+  plugins.
+
+### Managing plugins
+
+- `:Lazy` shows plugin status and lets you install, update or clean plugins.
+- `:Lazy restore` puts every plugin back to the version in `lazy-lock.json`.
+- `:Lazy update` updates plugins and rewrites `lazy-lock.json`.
+
+To add a plugin, add a spec to a file in `config/nvim/lua/plugins/` and restart
+Neovim. lazy.nvim installs missing plugins on startup.
+
+Some plugins have build steps. For example, the `fzf` plugin runs
+`./install --bin` to download the `fzf` binary. If a plugin fails to install,
+check `:Lazy` and `:checkhealth`.
 
 We have included our `tmux.conf` as `tmux_example.conf`.  To use some of the
 vimmux :magic:, please link that  to `~/.tmux.conf`:

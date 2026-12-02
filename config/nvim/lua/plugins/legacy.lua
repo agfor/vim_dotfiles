@@ -116,7 +116,6 @@ return {
   },
   {
     'junegunn/fzf',
-    dir = '~/.fzf',
     build = './install --bin',
   },
   {
@@ -133,9 +132,6 @@ return {
   },
   {
     'lmeijvogel/vim-yaml-helper',
-  },
-  {
-    'markcornick/vim-bats',
   },
   {
     'mattn/emmet-vim',
@@ -313,14 +309,27 @@ return {
   },
   {
     "nvim-treesitter/nvim-treesitter",
+    branch = "main",
+    -- Newest commit that works with Neovim 0.11 and tree-sitter-cli 0.25.x.
+    -- Later commits require tree-sitter-cli 0.26.1+ (and eventually Neovim 0.12+).
+    commit = "f8bbc3177d929dc86e272c41cc15219f0a7aa1ac",
+    lazy = false, -- main does not support lazy-loading
     build = ":TSUpdate",
     config = function()
-      local configs = require("nvim-treesitter.configs")
-      configs.setup({
-        ensure_installed = {"bash", "c_sharp", "clojure", "comment", "css", "go", "graphql", "html", "java", "javascript", "json", "kotlin", "lua", "markdown", "php", "python", "regex", "ruby", "rust", "scala", "toml", "typescript"},
-        highlight = { enable = true },
-        indent = { enable = true },
+      require("nvim-treesitter").install({
+        "bash", "c_sharp", "clojure", "comment", "css", "go", "graphql", "html",
+        "java", "javascript", "json", "kotlin", "lua", "markdown", "php", "python",
+        "regex", "ruby", "rust", "scala", "toml", "typescript",
       })
-    end
+      -- main doesn't enable highlighting/indent itself: turn them on for any
+      -- buffer whose filetype has a parser installed.
+      vim.api.nvim_create_autocmd("FileType", {
+        callback = function(args)
+          if pcall(vim.treesitter.start, args.buf) then
+            vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+          end
+        end,
+      })
+    end,
   },
 }
