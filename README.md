@@ -12,7 +12,7 @@ git clone git@github.com:braintreeps/vim_dotfiles ~/vim_dotfiles
 
 `activate.sh`:
 
-- symlinks `~/.vim`, `~/.vimrc` and `~/.config/nvim` into this repo. Anything
+- symlinks `~/.vim` and `~/.config/nvim` into this repo. Anything
   already at those paths that is not a symlink is moved to `<path>.bak`.
 - installs lazy.nvim and all plugins at the versions pinned in
   `config/nvim/lazy-lock.json`.
@@ -39,6 +39,18 @@ Neovim. lazy.nvim installs missing plugins on startup.
 Some plugins have build steps. For example, the `fzf` plugin runs
 `./install --bin` to download the `fzf` binary. If a plugin fails to install,
 check `:Lazy` and `:checkhealth`.
+
+### Language servers, formatting and linting
+
+- LSP (`config/nvim/lua/plugins/lsp.lua`) uses Neovim's built-in client with
+  `nvim-lspconfig`. Servers are enabled only if their binary is on `PATH`:
+  `gopls`, `bash-language-server` and `java-language-server`.
+- Formatting (conform.nvim) and linting (nvim-lint) are configured in
+  `config/nvim/lua/plugins/conform.lua`. Formatters and linters are skipped if
+  their binary is not installed. Formatting on save is on for `bzl` and
+  `terraform`; for other languages, add an empty `.ale_fix_on_save` file to
+  the repo to turn it on.
+- Colors: `vibrantink`, set in `vimrc`.
 
 We have included our `tmux.conf` as `tmux_example.conf`.  To use some of the
 vimmux :magic:, please link that  to `~/.tmux.conf`:
@@ -80,6 +92,30 @@ Vimux (must be inside a tmux)
 \vp - prompt for a command to run in vimux
 \vs - send the block of code to the vimux window
 \vl - run the last vimux command
+```
+
+Language server (only in buffers with an attached server)
+
+```
+gd - go to definition        gD - go to declaration
+gr - references              gi - implementation
+K - hover docs               \D - type definition
+\rn - rename                 \ca - code action
+\ds - document symbols      :Symbols <query> - workspace symbols
+\fd - format with the language server
+\e - show diagnostics for the line   \q - diagnostics to the location list
+[d / ]d - previous / next diagnostic
+```
+
+Format, lint and diagnostics
+
+```
+\af - format the buffer (conform)
+\al - lint the buffer
+\an / \aj - next diagnostic       \ap / \ak - previous diagnostic
+\xx - diagnostics panel (trouble)  \xb - buffer diagnostics  \xq - quickfix
+]h / [h - next / previous git hunk
+\ig - toggle indent guides
 ```
 
 Jump to definition - CTags

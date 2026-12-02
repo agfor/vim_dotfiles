@@ -32,4 +32,11 @@ require("lazy").setup({
   install = { colorscheme = { "habamax" } },
   -- automatically check for plugin updates
   checker = { enabled = true },
+  performance = {
+    rtp = {
+      -- lazy.nvim resets 'runtimepath', which drops this repo (~/.vim). Keep it:
+      -- it provides ftplugin/, after/, autoload/ and colors/.
+      paths = { vim.fn.expand("~/.vim") },
+    },
+  },
 })

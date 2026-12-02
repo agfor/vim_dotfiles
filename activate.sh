@@ -25,10 +25,9 @@ link() {
   ln -s "$target" "$link_path"
 }
 
-# ~/.vim and ~/.vimrc hold the shared vimscript config (and runtime files),
-# which the Neovim config sources.
+# ~/.vim holds the shared vimscript config (and runtime files), which the
+# Neovim config sources.
 link "${dotfiles_dir}/vim" "${HOME}/.vim"
-link "${dotfiles_dir}/vimrc" "${HOME}/.vimrc"
 
 # Neovim reads its config from ~/.config/nvim.
 mkdir -p "${HOME}/.config"
