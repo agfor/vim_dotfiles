@@ -32,52 +32,33 @@ highlight link diffLine PreProc
 highlight link diffSubname Comment
 highlight clear SignColumn
 
-if has("gui_running")
-    highlight Normal guifg=White   guibg=Black
-    highlight Cursor guifg=Black   guibg=Yellow
-    highlight Keyword guifg=#FF6600
-    highlight Define guifg=#FF6600
-    highlight Comment guifg=#9933CC
-    highlight Type guifg=White gui=NONE
-    highlight rubySymbol guifg=#339999 gui=NONE
-    highlight Identifier guifg=White gui=NONE
-    highlight rubyStringDelimiter guifg=#66FF00
-    highlight rubyInterpolation guifg=White
-    highlight rubyPseudoVariable guifg=#339999
-    highlight Constant guifg=#FFEE98
-    highlight Function guifg=#FFCC00 gui=NONE
-    highlight Include guifg=#FFCC00 gui=NONE
-    highlight Statement guifg=#FF6600 gui=NONE
-    highlight String guifg=#66FF00
-    highlight Search guibg=White
-    highlight CursorLine guibg=#323300
-    highlight DiffAdd guibg=DarkBlue
-    highlight DiffChange guibg=DarkMagenta
-    highlight DiffDelete gui=bold guifg=Blue guibg=DarkCyan
-    highlight DiffText gui=bold guibg=Red
-else
-    set t_Co=256
-    highlight Normal ctermfg=White ctermbg=NONE
-    highlight Cursor ctermfg=Black ctermbg=Yellow 
-    highlight Keyword ctermfg=202 
-    highlight Define ctermfg=202 
-    highlight Comment ctermfg=98
-    highlight Type ctermfg=White 
-    highlight rubySymbol ctermfg=66 
-    highlight Identifier ctermfg=White 
-    highlight rubyStringDelimiter ctermfg=82 
-    highlight rubyInterpolation ctermfg=White 
-    highlight rubyPseudoVariable ctermfg=66 
-    highlight Constant ctermfg=228 
-    highlight Function ctermfg=220 
-    highlight Include ctermfg=220 
-    highlight Statement ctermfg=202
-    highlight String ctermfg=82 
-    highlight Search ctermbg=White 
-    highlight CursorLine cterm=NONE ctermbg=235
-    highlight PmenuSel ctermfg=NONE
-    highlight DiffAdd ctermbg=4
-    highlight DiffChange ctermbg=5
-    highlight DiffDelete ctermfg=12 ctermbg=6
-    highlight DiffText ctermbg=DarkRed cterm=bold ctermbg=9
+" Each group carries both cterm* (256-color terminals) and gui* (GUI and
+" 'termguicolors') attributes, so it looks the same either way. The background
+" is set explicitly: ctermbg=NONE would show the terminal's own background.
+if !has('nvim')
+  set t_Co=256
 endif
+
+highlight Normal ctermfg=White ctermbg=16 guifg=White guibg=Black
+highlight Cursor ctermfg=Black ctermbg=Yellow guifg=Black guibg=Yellow
+highlight Keyword ctermfg=202 guifg=#FF6600
+highlight Define ctermfg=202 guifg=#FF6600
+highlight Comment ctermfg=98 guifg=#9933CC
+highlight Type ctermfg=White guifg=White gui=NONE
+highlight rubySymbol ctermfg=66 guifg=#339999 gui=NONE
+highlight Identifier ctermfg=White guifg=White gui=NONE
+highlight rubyStringDelimiter ctermfg=82 guifg=#66FF00
+highlight rubyInterpolation ctermfg=White guifg=White
+highlight rubyPseudoVariable ctermfg=66 guifg=#339999
+highlight Constant ctermfg=228 guifg=#FFEE98
+highlight Function ctermfg=220 guifg=#FFCC00 gui=NONE
+highlight Include ctermfg=220 guifg=#FFCC00 gui=NONE
+highlight Statement ctermfg=202 guifg=#FF6600 gui=NONE
+highlight String ctermfg=82 guifg=#66FF00
+highlight Search ctermbg=White guibg=White
+highlight CursorLine cterm=NONE ctermbg=235 guibg=#323300
+highlight PmenuSel ctermfg=NONE
+highlight DiffAdd ctermbg=4 guibg=DarkBlue
+highlight DiffChange ctermbg=5 guibg=DarkMagenta
+highlight DiffDelete ctermfg=12 ctermbg=6 gui=bold guifg=Blue guibg=DarkCyan
+highlight DiffText cterm=bold ctermbg=9 gui=bold guibg=Red
