@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-"""tmux-resurrect post-save-layout hook: saves Claude Code panes so a restore
-reopens them where they were.
+"""tmux-resurrect post-save-layout hook: saves Claude Code and Neovim panes so
+a restore reopens them where they were.
 
 Claude panes tagged by claude-tag-pane (a Claude SessionStart hook) with a
 session ID are saved as `claude <original flags> --resume <id>`. Flags that
 pick a session (--resume, --continue, --session-id, ...) and any initial prompt
 are dropped.
+
+Neovim panes tagged by config/nvim/lua/plugins/obsession.lua with their
+vim-obsession session file are saved as `nvim -S <file>`.
 
 Untagged panes keep the command line they were started with. Any failure
 leaves the save file untouched.
@@ -124,10 +127,10 @@ def main(save_file):
     panes = {}
     for line in run("tmux", "list-panes", "-a", "-F",
                     "#{session_name}\t#{window_index}\t#{pane_index}\t#{pane_pid}"
-                    "\t#{@claude-session}").splitlines():
-        session, window, index, pid, claude_id = line.split("\t")
-        if claude_id:
-            panes[(session, window, index)] = (pid, claude_id)
+                    "\t#{@claude-session}\t#{@nvim-session}").splitlines():
+        session, window, index, pid, claude_id, nvim_file = line.split("\t")
+        if claude_id or nvim_file:
+            panes[(session, window, index)] = (pid, claude_id, nvim_file)
     if not panes:
         return
 
@@ -145,7 +148,7 @@ def main(save_file):
         pane = panes.get((fields[1], fields[2], fields[5]))
         if not pane:
             continue
-        pid, claude_id = pane
+        pid, claude_id, nvim_file = pane
         command = None
         if fields[9] == "claude" and claude_id:
             if processes is None:
@@ -154,6 +157,8 @@ def main(save_file):
             argv = claude_argv(pid, processes)
             if argv:
                 command = resume_command(argv, claude_id, options)
+        elif fields[9] == "nvim" and nvim_file and os.path.isfile(nvim_file):
+            command = "nvim -S " + shlex.quote(nvim_file)
         if command:
             fields[10] = ":" + command
             lines[n] = "\t".join(fields)
