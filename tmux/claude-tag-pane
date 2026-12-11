@@ -1,0 +1,11 @@
+#!/bin/bash
+# Claude Code SessionStart hook (runs on startup, resume, /clear and compact).
+# Tags the tmux pane Claude is running in with its current session ID, so
+# claude-resurrect-save can record it when tmux-resurrect saves.
+# Prints nothing: SessionStart hook output is added to Claude's context.
+
+[ -n "${TMUX_PANE:-}" ] || exit 0
+
+id=$(sed -n 's/.*"session_id" *: *"\([^"]*\)".*/\1/p' | head -n 1)
+[ -n "$id" ] && tmux set -p -t "$TMUX_PANE" @claude-session "$id" >/dev/null 2>&1
+exit 0
